@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green Wave</title>
+<meta name="description" content="You run the traffic lights. Get the getaway car across town.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" aria-label="Street map. Tap a junction to switch its lights."></canvas>
+<div id="hud" hidden>
+  <div id="bag"><b id="cash"></b><span id="drops"></span></div>
+  <p id="hint" aria-live="polite"></p>
+  <button id="pause" type="button">Pause</button>
+</div>
+<section id="card" aria-live="polite"></section>
+<script type="module" src="main.js"></script>
+</body>
+</html>
