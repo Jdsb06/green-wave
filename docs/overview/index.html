@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>Green Wave: project overview</title>
+<style>
+@font-face { font-family: Overpass; src: url(../../game/font/overpass.woff2) format('woff2'); font-weight: 100 900; }
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #16222c; font: 500 22px/1.4 Overpass, sans-serif; }
+section { position: relative; width: 1280px; height: 720px; padding: 64px 72px; overflow: hidden; background: #fff; break-after: page; }
+section:last-child { break-after: auto; }
+h1 { margin: 0; font-size: 92px; white-space: nowrap; font-weight: 900; line-height: .95; letter-spacing: -.02em; }
+h2 { margin: 0 0 40px; font-size: 54px; font-weight: 900; line-height: 1.1; letter-spacing: -.01em; max-width: 1000px; }
+p { margin: 0 0 14px; }
+.soft { color: #465a69; }
+.cover { padding: 0; }
+.cover > img { width: 1280px; height: 720px; display: block; }
+.cover > div { position: absolute; left: 72px; bottom: 64px; width: 640px; background: #fff; border-radius: 14px; padding: 40px 40px 30px; }
+.cover p { font-size: 27px; line-height: 1.3; margin: 18px 0 0; }
+.cover .soft { font-size: 20px; }
+.three { font-size: 25px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.crop { height: 285px; border-radius: 12px; background-repeat: no-repeat; margin-bottom: 20px; }
+.two { font-size: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+td, th { text-align: left; padding: 11px 10px 7px 0; border-bottom: 1.5px solid #c9d5dd; vertical-align: top; }
+th { font-weight: 700; color: #465a69; font-size: 21px; }
+td:first-child { font-weight: 700; white-space: nowrap; padding-right: 24px; }
+td.num, th.num { text-align: right; padding-right: 0; }
+code { font: 600 23px/1.3 ui-monospace, monospace; }
+</style>
+
+<section class="cover"><img src="start.jpg" alt="A town from above, with the getaway car's route in pink">
+<div><h1>Green Wave</h1><p>You run the traffic lights. Get the getaway car across town.</p>
+<p class="soft">A browser game for the Ultimate AI Game Hackathon<br>Play: jdsb06.github.io/green-wave<br>Code: github.com/Jdsb06/green-wave</p></div></section>
+
+<section><h2>You never touch the car, only the lights</h2><div class="three">
+<div><div class="crop" style="background-image:url(shop.jpg);background-size:1080px;background-position:-300px -90px"></div>
+<p><b>Your one move.</b> Tap a junction to choose which road may go. The car drives itself and obeys every light, so as not to be noticed.</p></div>
+<div><div class="crop" style="background-image:url(museum.jpg);background-size:1700px;background-position:-520px -90px"></div>
+<p><b>The clock is the bag.</b> It is torn, and money blows out all the way. Every second at a red light costs you.</p></div>
+<div><div class="crop" style="background-image:url(start.jpg);background-size:1700px;background-position:-1270px -190px"></div>
+<p><b>The wall is traffic.</b> Police ignore red lights but can’t drive through a queue. Hold them behind everyone else’s cars.</p></div>
+</div></section>
+
+<section><h2>A bot plays every town before you do</h2><div class="two"><div>
+<p>The bot has the same single move you have. It is about 20 lines of ordinary code, not a model.</p>
+<p>It played each job’s settings in 40 towns. A second player that never touches a light got away in none of them.</p>
+<p>Each of the six towns in the game is one the bot has beaten. The job of the day is checked the same way before you get it, so there is always a way through.</p>
+</div><table><tr><th>Job<th class="num">Bot gets away, of 40 towns</tr>
+<tr><td>Corner shop<td class="num">25</tr><tr><td>Post office<td class="num">26</tr><tr><td>Jeweller<td class="num">20</tr>
+<tr><td>Casino<td class="num">10</tr><tr><td>Museum<td class="num">7</tr><tr><td>Central bank<td class="num">4</tr></table></div></section>
+
+<section><h2>How AI was used</h2><div class="two"><div>
+<p>One AI tool was used: <b>Claude, through Claude Code (Opus 5.6)</b>.</p>
+<p>The art is drawn in code and the sounds are made from oscillators. There are no generated images, stock assets, engine or libraries.</p>
+<p>The game runs no AI model while you play, so it needs no key, account or server.</p></div>
+<table><tr><th>Part<th>What Claude did</tr>
+<tr><td>Idea<td>Turned the usual chase round: you play the city, not the driver</tr>
+<tr><td>Code<td>Wrote the simulation, drawing, input and menus</tr>
+<tr><td>Levels<td>Wrote the bot, ran it over hundreds of towns, set the difficulty from the results</tr>
+<tr><td>Tests<td>Wrote checks that play whole jobs</tr></table></div></section>
+
+<section><h2>The rules never see the screen</h2><div class="two"><table><tr><th>File<th>Its one job</tr>
+<tr><td><code>city.js</code><td>Street plan from a seed</tr>
+<tr><td><code>sim.js</code><td>Cars, lights, police, drops</tr>
+<tr><td><code>bot.js</code><td>Plays with your one move</tr>
+<tr><td><code>daily.js</code><td>Finds a town the bot can win</tr>
+<tr><td><code>draw.js</code><td>The map and what moves</tr>
+<tr><td><code>main.js</code><td>Menus, taps, keys and the loop</tr></table><div>
+<p>The simulation runs in fixed steps from a seed. The same taps always give the same game, so the tests can play a whole job in an instant.</p>
+<p>They check that all six jobs and the next 60 daily towns can be won, that doing nothing loses, that queued cars never overlap, that crossing paths are never used at once, and that only police run reds.</p>
+<p>It is about 1,100 lines of plain JavaScript with nothing to install.</p></div></div></section>
+</html>

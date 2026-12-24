@@ -4,6 +4,8 @@ You run the traffic lights. Get the getaway car across town.
 
 ![The museum job](docs/museum.png)
 
+**[Play it](https://jdsb06.github.io/green-wave/)** or read the [five-page overview](docs/overview.pdf).
+
 You never touch the car. It follows its route, obeys every light so as not to be noticed, and leaks money out of a torn bag the whole way. You choose which road may go at each junction. The police ignore red lights, but they can't drive through a queue, so every red you set is a wall made of other people's cars.
 
 ## Play
